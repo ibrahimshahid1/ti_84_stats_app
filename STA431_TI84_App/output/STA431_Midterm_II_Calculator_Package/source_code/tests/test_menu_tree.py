@@ -33,6 +33,8 @@ CANNED = {
     ('M2SLICE', 'EVENT UPPER?'): ['1/2'],
     ('M2MGF', 'RATE L>0?'): ['2'], ('M2MGF', 'C?'): ['1'], ('M2MGF', 'D≥0?'): ['1'],
     ('M2MGF', 'M(X)?'): ['(𝑒^(2X)-1)/(2X)'], ('M2MGF', 'SCALE a?'): ['1'], ('M2MGF', 'SHIFT b?'): ['0'],
+    ('M2MGF', 'CENTER?'): ['1'], ('M2MGF', 'DIVISOR≠0?'): ['2'],
+    ('M2MGF', 'x VALUES LIST?'): ['{0,1}'], ('M2MGF', 'RAW WEIGHTS?'): ['{1,2}'], ('M2MGF', 't?'): ['0'],
     ('M2MGF', 'EVAL t?'): ['0'],          # the uniform MGF at t=0 used to divide by zero
     ('M2COV', 'n (1-3)?'): ['2'], ('M2COV', 'MEAN?'): ['1'], ('M2COV', 'VARIANCE?'): ['2'],
     ('M2COV', 'COVARIANCE?'): ['1'], ('M2COV', 'a FOR U?'): ['1'], ('M2COV', 'b FOR V?'): ['1'],

@@ -561,7 +561,9 @@ class AmendmentA1(unittest.TestCase):
         res = rows(r, 'RESULT')
         self.assertEqual(res[:5], ['A=X<Y', 'P(A)=' + fs(p), "P(A')=1-P(A)", '=1-' + fs(p), '=' + fs(1 - p)])
         lim = rows(r, 'LIMITS')
-        self.assertIn('P(A)=∫∫ c*q(x,y) dy dx', lim)          # A's limits and pieces are shown
+        self.assertIn('P(BASEREGION)=∫∫c*q(x,y)dydx', ''.join(lim).replace(' ', ''))
+        self.assertIn('P(A)=19/24', res)
+        self.assertIn('=5/24', res)  # base mass and requested complement are distinct
         self.assertIn('y FROM x TO 2', lim)
         self.assertAlmostEqual(r.var('A'), float(1 - p), delta=1e-9)
 

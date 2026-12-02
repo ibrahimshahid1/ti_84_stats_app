@@ -836,7 +836,7 @@ Str0+"REGION Bθ"→Str0
 If C=5
 Str0+"REGION Aθ"→Str0
 If C=2 and (F or G)
-Str0+"P(A)"→Str0
+Str0+"P(BASE REGION)"→Str0
 If C≠2 or not(F or G)
 Str0+"P"→Str0
 Str0+"=∫∫ c*q(x,y) d"+Str7+" d"+Str6+"θc="+Str9+"θq="+Str1+"θORDER d"+Str7+" d"+Str6+" ("+Str6+" OUTER)θ"→Str0

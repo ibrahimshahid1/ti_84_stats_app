@@ -78,6 +78,16 @@ seq(ʟM2FG(4+I-3*int(I/3)),I,0,8)→ʟM2FD
 5→F
 Goto FD
 Lbl NC
+If abs(A)>1ᴇ⁻6 or abs(B-1)>1ᴇ⁻6 or min(ʟM2FZ)<⁻1ᴇ⁻7:Goto NV
+// Lower support edges must vanish for a continuous rectangular-support CDF.
+seq(ʟM2FM(1)+(ʟM2FM(2)-ʟM2FM(1))*I/8,I,0,8)→ʟM2FX
+seq(ʟM2FM(3),I,0,8)→ʟM2FY
+expr(Str2)+0*ʟM2FX→ʟM2FV
+If max(abs(ʟM2FV))>1ᴇ⁻6:Goto NV
+seq(ʟM2FM(1),I,0,8)→ʟM2FX
+seq(ʟM2FM(3)+(ʟM2FM(4)-ʟM2FM(3))*I/8,I,0,8)→ʟM2FY
+expr(Str2)+0*ʟM2FX→ʟM2FV
+If max(abs(ʟM2FV))>1ᴇ⁻6:Goto NV
 1→N
 A→W
 prgmM2FMT
@@ -104,6 +114,12 @@ Lbl NR
 If G=1:Goto R
 If G=2:Goto MG
 If G=3:Goto PD
+Goto T
+Lbl NV
+0→N
+ClrHome
+Disp "NOT A VALID CDF","CHECK SUPPORT EDGES","F(a,y)=F(x,c)=0","F(b,d)=1 AND f≥0"
+Pause
 Goto T
 Lbl NF
 ClrHome
@@ -136,6 +152,7 @@ If B<A or D<C:Goto RU
 Goto CL
 Lbl C1
 ʟM2FZ(1)-ʟM2FZ(2)-ʟM2FZ(3)+ʟM2FZ(4)→M
+If M<⁻1ᴇ⁻7 or M>1+1ᴇ⁻7:Goto NV
 M→W
 prgmM2FMT
 If not(E)
@@ -166,6 +183,7 @@ Str0+"FY(b)=F("+Str7+",b)θ"→Str0
 Goto CL
 Lbl C2
 1-ʟM2FZ(2)-ʟM2FZ(3)+ʟM2FZ(1)→M
+If M<⁻1ᴇ⁻7 or M>1+1ᴇ⁻7:Goto NV
 M→W
 prgmM2FMT
 If not(E)
@@ -196,6 +214,7 @@ prgmM2FMT
 If not(E)
 toString(W)→Str9
 Str0+"P(max≤t)="+Str9+"θ"→Str0
+If M<⁻1ᴇ⁻7 or M>1+1ᴇ⁻7:Goto NV
 M→W
 prgmM2FMT
 If not(E)

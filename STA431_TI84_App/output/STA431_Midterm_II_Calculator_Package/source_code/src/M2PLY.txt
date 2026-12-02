@@ -113,6 +113,8 @@ If ʟM2QC(K)>0 and Str7≠" "
 Str7+"+"→Str7
 abs(ʟM2QC(K))→W
 prgmM2FMT
+If K>1 and inString(Str9,"/")
+"("+Str9+")"→Str9
 If Str9≠"1" or K=1
 Str7+Str9→Str7
 If K>1
@@ -144,6 +146,8 @@ If W>0 and Str7≠" "
 Str7+"+"→Str7
 abs(W)→W
 prgmM2FMT
+If O and inString(Str9,"/")
+"("+Str9+")"→Str9
 If Str9≠"1" or not(O)
 Str7+Str9→Str7
 For(J,1,2)

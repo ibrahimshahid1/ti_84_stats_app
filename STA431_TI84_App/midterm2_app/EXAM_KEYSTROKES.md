@@ -5,6 +5,12 @@ Start with **PRGM > STAM2 > ENTER**. Every route below starts at the main menu
 example under each type is a homework problem. Change the numbers or functions shown in
 `«brackets»` for a new question.
 
+**Storage on CE OS 5.3+ (including OS 5.8.0):** keep STAM2 and all 15 helpers in
+**Archive** (starred in MEM > Mem Mgmt/Del > Prgm). They run from Archive through PRGM;
+free temporary RAM is still needed for execution and working data. Archive survives a
+normal RAM reset; keep the computer backup too. See TI's
+[execution guide](https://education.ti.com/html/webhelp/EG_TI84PlusCECode/EN/Subsystems/e-guide_prog_en/Content/M_EnterCommandLine/M_ExeProgram.HTML) and START_HERE's Memory instructions.
+
 Notation: `SOLVERS > JOINT DENSITY` means pick SOLVERS, then JOINT DENSITY. `type «q»` means type
 the expression at the prompt and press ENTER. Screens are shown in short form, as `SCREEN: line /
 line`. Each pause screen goes on with ENTER.
@@ -23,10 +29,11 @@ line`. Each pause screen goes on with ENTER.
 | x², e^( | `x²` key, `2nd LN` | |
 | < > ≤ ≥ | `2nd MATH` (TEST) | Use these for discrete EVENT PROB, e.g. `X+Y≤3` |
 | infinity | `2nd , 9 9` → `ᴇ99`; minus infinity `(-) 2nd , 9 9` → `⁻ᴇ99` | Only JOINT DENSITY and CDF OF X AND Y accept ᴇ99. DENSITY+INTEGRAL wants a finite cutoff |
-| the constant c | **leave it out**: type q only, e.g. `X+Y²` for c(x+y²) | JOINT DENSITY says `q MAY USE ONLY X AND Y`. DISCRETE FORMULA/GRID shows a misleading `WEIGHTS MUST BE ≥0` if you type C |
+| the constant c | **leave it out**: type q only, e.g. `X+Y²` for c(x+y²) | Type a known numerical multiplier directly; C is a stored calculator variable, not an unknown the program will solve symbolically |
 | a known constant | type it with the brackets: `(1/4)(2X+Y)`, `(2X+Y)/12`, `(6/5)(X+Y²)` | Implicit multiplication works. The app then shows `q IS ALREADY A PDF`, c=1 |
 
-Reading results: `1/2x` on a result screen means (1/2)·x, not 1/(2x). Write it as x/2 on paper.
+Reading results: `(1/2)x` means (1/2)·x. The polynomial printer now puts
+parentheses around fractional coefficients to make the multiplication clear.
 The app says `EXACT (POLYNOMIAL)` when the answer is an exact fraction. If it says `NUMERIC` or
 `APPROX`, report the decimal.
 
@@ -52,7 +59,7 @@ current entry).
 | f(x\|y₀) (X given Y) | `MARG/CONDITIONAL > X GIVEN Y`, type y₀ | `CONDITIONAL DISTRIBUTION` rows `x | f(x|y₀)`, then `MEAN=` (E(X\|Y=y₀)), `SECOND MOMENT=`, `VARIANCE=` |
 | w(y\|x₀) (Y given X) | `MARG/CONDITIONAL > Y GIVEN X`, type x₀ | same layout, rows `y | w(y|x₀)` |
 | independent? | `MARG/CONDITIONAL > INDEPENDENCE` | `NUMERIC FACTORIZATION FAIL` = **NOT independent**. Next screen `COUNTEREXAMPLE PAIR`: line 1 = x, line 2 = y, then `JOINT p(x,y)=` and `pX(x)*pY(y)=`. Write "f(x,y) ≠ g(x)h(y) at this pair" |
-| P(event) | `EVENT PROB > P(EVENT)`, type the event, e.g. `X>Y`, `X+Y≤3` | The result is labelled `P(EVENT | GIVEN)=` even with no given event. It is the plain P(event) |
+| P(event) | `EVENT PROB > P(EVENT)`, type the event, e.g. `X>Y`, `X+Y≤3` | `P(EVENT)=` |
 | P(A\|B) | `EVENT PROB > P(EVENT|GIVEN)` | |
 | E(X), E(Y), Var, E(XY), Cov, ρ | `MOMENTS` | `X MOMENTS`, `Y MOMENTS`, then `E[XY]=`, `COV(X,Y)=`, `CORRELATION=` |
 | E[g(X,Y)] | `FUNCTION g(X,Y)` | |
@@ -74,8 +81,13 @@ Use FORMULA/GRID for any full grid of up to 30 pairs. For a support that is not 
 **HW5-8** ((x+y)/36 on {1,2,3}²): grid `{1,2,3}`, `{1,2,3}`, `X+Y`. `MOMENTS` → E(X)=E(Y)=**13/6**,
 E[XY]=**14/3**, COV=**⁻1/36**. `MARG/CONDITIONAL > Y GIVEN X`, `1` → 2/9, 1/3, 4/9; MEAN=**20/9**.
 
-The marginal *formula* (e.g. g(x)=(3x+14)/37) is not printed. Write it by hand from the sum
-over y, and check it against the table values.
+For polynomial formula/grid input, **MARGINAL TABLES** first shows the
+marginal formulas. The app sums over the actual other-axis values and prints the
+finite support. For HW4-1 the formulas are g(x)=(3x+14)/37 for x=1,2 and
+h(y)=(3+2y²)/37 for y=1,2,3. Both are zero elsewhere. Manual tables still
+provide the complete marginal PMFs even without a compact polynomial formula.
+Use **pX AT x** or **pY AT y** to see the individual joint probabilities
+added for a chosen marginal value.
 
 ---
 
@@ -137,8 +149,9 @@ f(x|y)=**(2x+2y)/(1+2y)**.
 Three screens follow:
 * `EVENT SETUP`: the words → math step (e.g. `FAILS IF EITHER FAILS` / `=> min(X,Y)≤1` / `=1-P(X>1,Y>1)`)
 * `LIMITS`: the integral to copy (`c=`, `q=`, `ORDER dy dx`, `x FROM … TO …`, ` y FROM … TO …`,
-  ` PIECE=…`). For a min event the pieces are those of the **complement** P(X>t,Y>t), although
-  the header says `P(A)=`.
+  ` PIECE=…`). For a min event the pieces are those of the **complement**
+  P(X>t,Y>t); `P(BASE REGION)` labels that integral, and the result screen
+  subtracts it from 1.
 * `RESULT`: e.g. `=1-3/8` / `=5/8` / `.625`.
 Then the `EVENT RESULT` menu: `REVERSE ORDER` (the same P, dx dy) for a check, `NEW EVENT` keeps the model.
 
@@ -198,9 +211,11 @@ Screens: `ORIGINAL X MOMENTS` E(X), E(X²), VAR(X) / `DOMAIN t<L`, then `TRANSFO
 Write **M(t)=L/(L−t) for t<L** (with L=1/2 that is 1/(1−2t), t<1/2). The app gives L as a
 decimal (.5).
 
-**Written derivation (by hand, the app does not do it):** M(t)=∫₀^∞ e^{tx}·L e^{−Lx} dx
+**Derivation pages:** M(t)=∫₀^∞ e^{tx}·L e^{−Lx} dx
 = L∫₀^∞ e^{−(L−t)x} dx = L/(L−t), which is finite only when L−t>0, i.e. t<L. Then M'(t)=L/(L−t)²
 and M''(t)=2L/(L−t)³. At t=0 these give E(X)=1/L and E(X²)=2/L².
+Copy the domain condition as part of the answer; it is what makes the
+improper integral converge. The app shows these steps before its moment results.
 
 **HW5-3** (3e^(−3x)): `EXPONENTIAL RATE`, `3`, `1`, `0` → E(X)=**1/3**, E(X²)=**2/9**, domain **t<3**.
 Variant A7 (½e^(−x/2)): `1/2`, `1`, `0` → **2**, **8**, Var **4**, t<1/2.
@@ -214,13 +229,22 @@ as t (e.g. `(1-2X)^⁻2`). It gives numeric E and Var.
 **Route:** `SOLVERS > MGF TOOLS > QUADRATIC LOG MGF`: `C?` (the t coefficient), `D?` (the t²
 coefficient), `SCALE a?`, `SHIFT b?`.
 
-Convert first: Z=(X−m)/s gives **a=1/s, b=−m/s**. Y=2X−5 gives a=2, b=⁻5.
+For Z=(X−m)/s, use **MGF TOOLS > DIVIDE TRANSFORM** and enter m and s
+directly after choosing the original MGF type. The app shows **a=1/s,
+b=−m/s**. The original aX+b prompts remain useful for Y=2X−5: a=2, b=⁻5.
 
 Screens: `ORIGINAL X MOMENTS` (E(X)=C, VAR=2D), then `Z=aX+b MOMENTS` E(Z), VAR(Z), then
 `TRANSFORMED MGF Mz(t)=e^(F*t+H*t²)` with F, H. Write M_Z(t)=e^{bt}M_X(at)=e^{Ft+Ht²}.
 
-**HW5-4** (e^(4t+8t²), Z=(X−4)/4): `QUADRATIC LOG MGF`, `4`, `8`, `1/4`, `⁻1` → E(Z)=**0**,
-VAR(Z)=**1**, F=0, H=1/2 → **M_Z(t)=e^(t²/2)**, all real t.
+**HW5-4** (e^(4t+8t²), Z=(X−4)/4): choose the quadratic MGF in
+`DIVIDE TRANSFORM`, enter C=4, D=8, m=4, s=4. The conversion gives a=1/4,
+b=⁻1. The substitution is e^(⁻t)e^(4(t/4)+8(t/4)²)=e^(t²/2).
+E(Z)=**0**, VAR(Z)=**1**, all real t.
+
+**Finite discrete MGF:** `MGF TOOLS > FINITE PMF MGF`, enter the outcome
+list and weight list. Read the sum of p·e^(xt) terms and its derivative
+terms; M'(0)=Σxp and M''(0)=Σx²p. Its domain is all real t. For a changed
+question, enter its own outcomes and probabilities or raw weights.
 
 ---
 
@@ -240,7 +264,10 @@ coefficient uses the (-) key.
 **HW5-6**: `n` 3, var `4`,`9`,`2`, cov `1`,`⁻1`,`0`, a `3`,`⁻2`,`1`, offset `0` → **56**.
 (play.py: `m:SOLVERS "m:LINEAR COMBOS" m1 m1 i:3 i:4 i:9 i:2 i:1 i:⁻1 i:0 i:3 i:⁻2 i:1 i:0`)
 
-Formula for the written answer (the app does not print it): Var(ΣaᵢXᵢ+c)=Σaᵢ²Var(Xᵢ)+2Σ_{i<j}aᵢaⱼCov(Xᵢ,Xⱼ).
+The work pages expand the formula and substitute the entered numbers:
+Var(ΣaᵢXᵢ+c)=Σaᵢ²Var(Xᵢ)+2Σ_{i<j}aᵢaⱼCov(Xᵢ,Xⱼ).
+For Q6 the contributions are 36+36+2−12−6+0=56. Keep the signs of both
+coefficients in each covariance term.
 
 ---
 
@@ -250,6 +277,7 @@ Variances and covariances as in Type 9. Then the coefficient prompts **alternate
 X1 `a FOR U?`, `b FOR V?`; X2 `a`, `b`; X3 `a`, `b`. A variable missing from U or V gets **0**.
 Then `OFFSET c FOR U?`, `OFFSET d FOR V?`.
 Screens: VAR(U), VAR(V), then `COV(U,V)` and `CORR(U,V)`.
+The work pages use Cov(U,V)=ΣaᵢbᵢVar(Xᵢ)+Σ_{i<j}(aᵢbⱼ+aⱼbᵢ)Cov(Xᵢ,Xⱼ).
 
 Variant A9(b) (U=X+2Y, V=3X−Z): a,b = `1`,`3` | `2`,`0` | `0`,`⁻1` → COV(U,V)=**26**.
 
@@ -262,11 +290,13 @@ or `F(s,t) AT A POINT`.
 
 ---
 
-## What you must write yourself
-* MGF derivations (the integral or sum, and the condition on t), and the M'(0), M''(0) steps.
-  See `ENCYCLOPEDIA > MGFS > DEF AND DOMAIN / MOMENT DERIVS / AFFINE AND SUMS`.
+## What to include in written answers
+* The MGF integral or sum, domain condition, derivatives, and evaluations at
+  zero. The supported derivation tools show these steps; for an arbitrary
+  typed MGF, numerical derivative estimates do not supply an analytic proof.
 * Independence justification: copy the counterexample pair (discrete), or the witness/RANK line
-  from `INDEP + CDF > INDEPENDENCE TEST` (continuous).
-* Marginal PMF formulas (the app gives the values only).
-* The expansion formula of Var(aX+bY+…).
+  from `INDEP + CDF > INDEPENDENCE TEST` (continuous). Matching numerical
+  samples alone is inconclusive.
+* Marginal PMF formulas or the complete tables, always with their supports.
+* The variance/covariance expansion with the signs and numbers substituted.
 * If you forget a route: `HELP > FIND MY SOLVER` asks what you are given and what is asked.

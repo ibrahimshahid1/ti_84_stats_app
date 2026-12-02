@@ -299,7 +299,7 @@ class Poly(unittest.TestCase):
         self.assertEqual(self.ply(2, {'ʟM2QS': [0.0, -1.0], 'Str6': 'y'}).var('Str7'), '-y')
 
     def test_polystr(self):
-        cases = [([1.5, 0, -1.5], 'y', '3/2-3/2y²'), ([0, 4, 0, -4], 'x', '4x-4x³'), ([0, 0, 0], 'x', '0'),
+        cases = [([1.5, 0, -1.5], 'y', '3/2-(3/2)y²'), ([0, 4, 0, -4], 'x', '4x-4x³'), ([0, 0, 0], 'x', '0'),
                  ([1, -1, 1, 0, 2], 'y', '1-y+y²+2y^4'), ([0, 1], 'x', 'x'), ([-1], 'x', '-1'),
                  ([0, 0, 3], 'x', '3x²')]
         for coefs, var, want in cases:

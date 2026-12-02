@@ -10,8 +10,9 @@ and it covers STA 431 material only.
 1. Open TI Connect CE on your computer and connect your calculator by USB.
 2. Open Calculator Explorer. Drag **all 16 `.8xp` files** from `calculator_files` onto the
    connected calculator. Send them as programs; do not send the Python or text source files.
-3. Archive the Midterm I programs first (see **Memory** below), then run STAM2 from PRGM.
-   Keep all 16 programs together, because STAM2 calls the helper programs.
+3. On CE OS 5.3 or later, send or move **all 16 programs to Archive**, including STAM2,
+   then run STAM2 from PRGM (see **Memory** below). Keep all 16 programs together because
+   STAM2 calls the helper programs. The connected calculator has OS 5.8.0.
 4. Run the device checks below before the exam.
 
 Official TI Connect CE software: https://education.ti.com/en/products/computer-software/ti-connect-ce-sw
@@ -26,18 +27,30 @@ and M2FMT (number formatting).
 
 ## Memory
 
-The Midterm I suite takes about 139 KB and this suite about 105 KB, but the CE has only about
-154 KB of user RAM. Archive the Midterm I programs (STA431, STAE1, STAE2, STAE3, STAHNT, STACNT,
-STAPRB, STARV, STAFMT) so they move to archive memory:
+On **CE OS 5.3 and later**, TI-BASIC programs execute from **RAM or Archive**. This
+includes STAM2 and its helper programs on the connected calculator's **OS 5.8.0**.
+Keep **all 16 Midterm II programs archived** for persistent flash storage; Midterm I
+programs can remain archived too. Archived programs can run but must be unarchived
+before editing. See TI's [Executing a Program guide](https://education.ti.com/html/webhelp/EG_TI84PlusCECode/EN/Subsystems/e-guide_prog_en/Content/M_EnterCommandLine/M_ExeProgram.HTML).
 
-1. Press **2nd MEM** (above +), choose **2:Mem Mgmt/Del**, then **7:Prgm**.
-2. Move to a Midterm I program and press **ENTER**: a `*` appears next to it, which means it is
-   archived. ENTER again toggles it back.
-3. Keep every M2... program and STAM2 **unstarred** (in RAM). STAM2 runs its helpers with
-   `prgmNAME`, and archived programs cannot be run that way.
+1. In TI Connect CE, select Archive as the destination when sending the programs, or
+   archive them on the calculator after transfer.
+2. On the calculator, press **2nd MEM** (above +), choose **2:Mem Mgmt/Del**, then
+   **7:Prgm**. Move to each program and press **ENTER** until a `*` appears beside it.
+   The star means Archive; ENTER again toggles it back to RAM.
+3. Archive **STAM2 and every M2... helper**. Launch **PRGM > STAM2 > ENTER** normally;
+   do not unarchive the suite merely to run it.
 
-To use Midterm I again, unstar its programs and star the Midterm II ones. Press-to-Test mode
-disables all programs, so do not start an exam session in Press-to-Test if you need the suite.
+Archive storage persists through a normal **RAM reset**. Keep the computer copy as
+well: deleting archived variables or resetting Archive/All Memory removes that copy.
+Execution still needs free **temporary RAM** for the active programs, lists, strings,
+and calculations. Archiving the program files does not eliminate that requirement;
+archive other unused programs and remove unneeded working data if memory is low.
+
+The 16 transfer files total **112,231 bytes**. This file total is not a guarantee of
+available execution RAM. Run the device checks below after transfer and after any
+memory-management change. Press-to-Test can restrict programs; follow the exam's
+calculator rules and verify access before the exam.
 
 ## Modes
 
@@ -57,8 +70,8 @@ types T, θ or n). HOW TO ENTER shows this as `X=X,T,θ,n(FUNC)`.
 | SOLVERS | JOINT DENSITY | A joint PDF f = c·q(x,y): type q, pick the support (rectangle, the two triangles, x+y<k, the quadrant, custom linear bounds or a curved region), and it prints the total and c. EVENTS + LIMITS then gives any event's probability with the words → math step, the written iterated integral (c, q, the order, every piece's limits and value), both orders of integration, complements and P(A\|B). FORMULAS prints g(x), h(y), w(y\|x), f(x\|y), E(Y\|X=x) and E(X\|Y=y) with their supports; MOMENTS + COV gives the means, variances, Cov, ρ and E[g(X,Y)]; GIVEN A VALUE gives the conditional density, mean, variance and P(a<X<b\|Y=y) at a typed value; INDEP + CDF tests independence (with a witness point) and gives F(s,t) and the F(x,y) formula. Exact fractions for a polynomial q on a straight-edged finite support. `ᴇ99` means infinity. See **Joint densities** below. |
 | SOLVERS | CDF OF X AND Y | A joint CDF F(x,y): type F and its rectangular support a<x<b, c<y<d (`ᴇ99` = infinity). RECTANGLE PROB (a<X≤b,c<Y≤d by the four-corner rule, X>a AND Y>b, MIN/MAX ≤ t), MARGINAL CDFs FX(x)=F(x,d) and FY(y)=F(b,y), PDF f FROM F (f=d²F/dxdy, an exact formula for a polynomial F), and F FROM A PDF f (opens JOINT DENSITY at X≤s AND Y≤t). Every result screen starts with the formula. See **Joint CDF** below. |
 | SOLVERS | DENSITY+INTEGRAL | Finite-bound densities and conditional slices: mean and variance, interval probability, E[g(X)], raw/central moments; DOUBLE INTEGRAL with explicit bounds and outer Simpson quadrature (NEW N reruns the same region with another N); JOINT SLICE for numeric marginal and conditional values. Every bound must be finite (see **Finite bounds** below). |
-| SOLVERS | MGF TOOLS | Exponential-rate and quadratic-log MGF templates with Z=aX+b; numeric moments for a typed M(t); transformed MGF values. |
-| SOLVERS | LINEAR COMBOS | One or two linear combinations of up to 3 variables, means optional, with covariance and correlation. |
+| SOLVERS | MGF TOOLS | Exponential-rate and quadratic-log MGF templates with derivation pages; Z=aX+b or direct Z=(X-m)/s entry; finite-PMF MGF sums and derivatives; numeric moments for a typed M(t); transformed MGF values. |
+| SOLVERS | LINEAR COMBOS | One or two linear combinations of up to 3 variables, means optional, with covariance, correlation and the substituted variance/covariance contributions. |
 | HELP | FIND MY SOLVER | Describe the given data and what is asked; it shows the recipe and opens the matching solver. |
 | HELP | HOW TO ENTER | Two pages: the keys (X in FUNC mode, Y = ALPHA 1, TEST menu, `𝑒^(`, `√(`, the (-) key, fractions, lists, `ᴇ99` for infinity, which only JOINT DENSITY and CDF OF X AND Y accept in this version, what to do on an error) and Freund notation (g(x), h(y), f(x\|y), w(y\|x), μ'r, μr, σXY, ρ). ENTER goes to the next page; CLEAR or LEFT on page 1 goes back to HELP. |
 | HELP | LIMITS + CAVEATS | What still needs your own reasoning, and the size limits: table rows ≤ 30, linear combinations of ≤ 3 variables, finite bounds in DENSITY+INTEGRAL. |
@@ -154,8 +167,10 @@ expression and hope a zero mask will repair it.
    `CONDITIONAL UNDEFINED`. Curved supports allow GIVEN X=x only.
 10. **INDEP + CDF.** `INDEPENDENCE TEST`: a support that is not a rectangle gives DEPENDENT with a
    point where f=0 but g·h>0 (`f(1/4,1/2)=0`, `BUT g(1/4)h(1/2)=27/128`); on a rectangle a
-   polynomial q is tested exactly (`RANK 1, SO f=g(x)h(y)` with g and h, or a point where f≠g·h);
-   other models are compared on a 3×3 grid (`NUMERIC EVIDENCE`). `F(s,t) AT A POINT` runs the event
+   polynomial q is tested through its coefficient table (`RANK 1, SO f=g(x)h(y)`
+   with g and h, or rank greater than one, which prevents factorization).
+   Other models are compared on a 3×3 grid: matching samples are **inconclusive**,
+   not an independence proof. `F(s,t) AT A POINT` runs the event
    X≤s AND Y≤t (limits and pieces shown). `F(x,y) FORMULA` (polynomial q on a rectangle) prints
    F inside the rectangle (Freund Ex16: `1/2x²y+1/2xy²`), F(x,d) above it, F(b,y) to its right, 1
    beyond both and 0 below or left.
@@ -166,7 +181,10 @@ expression and hope a zero mask will repair it.
    then a, b, c, d of the support a<x<b, c<y<d (`ᴇ99` = infinity, `⁻ᴇ99` = minus infinity).
    CHECK F shows F(a,c) (must be 0), F(b,d) (must be 1), whether f≥0 at 9 test points, and
    `EXACT (POLYNOMIAL)` (a polynomial F on a finite box: fractions and formulas) or
-   `NUMERIC (NOT POLYNOMIAL)` (decimals). The F stays loaded for every item until NEW F(X,Y).
+   `NUMERIC (NOT POLYNOMIAL)` (decimals). Lower-edge checks reject demonstrated
+   violations of F(a,y)=F(x,c)=0, and probability outputs are checked against [0,1].
+   Sample checks cannot prove that an arbitrary entered expression is a valid CDF.
+   The F stays loaded for every item until NEW F(X,Y).
 2. **RECTANGLE PROB** asks which event:
    * `a<X≤b,c<Y≤d`: `P=F(b,d)-F(a,d)-F(b,c)+F(a,c)` with the four corner values. A corner left of
      or below S counts 0; a corner past the top is cut back to b or d (type `ᴇ99` for "no upper
@@ -186,8 +204,17 @@ expression and hope a zero mask will repair it.
 ## Full tables and joint slices
 
 SOLVERS > DISCRETE TABLE > (your data) > MARG/CONDITIONAL > MARGINAL TABLES prints every marginal
-value at once. INDEPENDENCE also shows a violating pair and the two probability values when the
+value at once, preceded by the formulas for supported polynomial grid input.
+Use pX AT x or pY AT y to see the addends for a selected marginal value.
+INDEPENDENCE also shows a violating pair and the two probability values when the
 factorization fails. Use their exact comparison in written work.
+
+Marginal PMFs require summing over the other variable, not dividing by its
+number of values. For a full polynomial grid, the app can also construct the
+marginal polynomial from the entered shape and the actual axis values. The
+polynomial engine supports degree at most four in each variable. Always
+copy the finite support with the formula. For a manual table or an unsupported
+shape, use the marginal table and the displayed finite sums.
 
 SOLVERS > DENSITY+INTEGRAL > JOINT SLICE handles X GIVEN Y or Y GIVEN X. Enter a joint shape
 q(X,Y), its known positive multiplier c (use 1 if q is already the joint PDF), the given value,
@@ -196,6 +223,55 @@ conditional moments. PDF AT POINT and INTERVAL PROB answer further conditional q
 GIVEN VALUE reuses the model. A marginal density value is not P(Y=y). For a symbolic marginal or
 conditional formula, or exact fractions for a polynomial q, use SOLVERS > JOINT DENSITY > FORMULAS
 or GIVEN A VALUE instead (it computes c itself).
+
+## MGF derivations and direct standardization
+
+**SOLVERS > MGF TOOLS > EXPONENTIAL RATE** asks for the positive rate L in
+`f(x)=L*e^(-Lx)`, x>0. The derivation starts with the expectation integral,
+combines the exponents, explains why t<L, and evaluates L/(L-t). The derivative
+steps give M'(0)=1/L and M''(0)=2/L² before calculating the variance.
+
+**QUADRATIC LOG MGF** takes C and D in `M(t)=e^(C*t+D*t²)`. Its derivative
+steps are `M'=(C+2Dt)M` and `M''=[2D+(C+2Dt)²]M`, giving mean C and variance
+2D. D=0 describes a constant; D>0 gives the normal family by MGF uniqueness.
+
+For a transformation written as **Z=(X-m)/s**, choose **DIVIDE TRANSFORM**.
+Enter the original MGF's parameters, center m, and a nonzero divisor s.
+The app converts to a=1/s and b=-m/s and shows the substitution
+`Mz(t)=e^(-m*t/s)*Mx(t/s)`. For Homework 5 Q4 enter C=4, D=8, m=4, s=4:
+the linear terms cancel, leaving `e^(t²/2)`, mean 0 and variance 1.
+The same prompts accept different exam numbers and a negative divisor.
+
+**FINITE PMF MGF** takes an outcome list and a raw-weight list. It normalizes
+the weights and constructs the finite sum of `p*e^(x*t)` terms, together with
+the first and second derivative terms. The domain is all real t. This is a
+derivation from a finite distribution, not a finite-difference estimate.
+
+The finder includes **FINITE PMF/TABLE > MGF FROM PMF** and
+**ONE-VARIABLE PDF > MGF DERIVATION**. The latter points to the exponential
+PDF derivation. For a different continuous family, derive the MGF with
+algebra first, then use TYPE MGF NUMERIC to estimate its moments.
+
+The ordinary aX+b prompts remain available in the first three MGF tools.
+For exponential X, the transformed domain is a*t<L; a negative scale reverses
+the inequality, and a=0 gives a constant with an MGF for all real t.
+
+## Linear combinations: results and written work
+
+**SOLVERS > LINEAR COMBOS** keeps the original input order: moments, pairwise
+covariances, coefficients and offsets. Its work pages show each variance term
+`ai²*Var(Xi)` and each cross term `2ai*aj*Cov(Xi,Xj)` with the entered values.
+Two combinations also show the covariance contributions, using
+`(ai*bj+aj*bi)*Cov(Xi,Xj)` for i<j. A missing variable gets coefficient 0.
+Offsets affect means and disappear from variance and covariance.
+
+For Homework 5 Q5, enter n=2, variances 300 and 500, covariance 150,
+coefficients 2 and 1.1, offset 100. The variance work is 1200+605+660=2465.
+For Q6, n=3, variances 4,9,2; covariances 1,-1,0; coefficients 3,-2,1;
+offset 0. The six contributions are 36+36+2-12-6+0=56.
+
+See **FEATURE_GUIDE.md** for the feature inventory and the full mathematical
+derivations, and **EXAM_KEYSTROKES.md** for the question-type input card.
 
 ## Device checks
 
@@ -258,6 +334,16 @@ expected value can be checked by hand.
    3/4, then P(a<X<b | Y=y) with 0, 1/2 gives P=4/9. q = `2/3*(X+2Y)` on RECT 0, 1, 0, 1: GIVEN Y=y
    1/2 shows E(X|Y=1/2)=5/9 and Var(X|Y=1/2)=13/162. q = `4X*Y` on RECT 0, 1, 0, 1: INDEP + CDF >
    INDEPENDENCE TEST shows `g(x)=2x`, `h(y)=2y`, `=> INDEPENDENT`.
+16. **Direct divided transform, changed numbers.** MGF TOOLS > DIVIDE TRANSFORM >
+   QUADRATIC LOG MGF; C=6, D=18, center=6, divisor=-3. The converted scale is -1/3,
+   shift 2, transformed mean 0, variance 4, and Mz(t)=e^(2t²). Its domain is all real t.
+17. **Finite-PMF derivation.** MGF TOOLS > FINITE PMF MGF, x values `{0,1,2}`,
+   raw weights `{1,2,1}`. The three MGF terms have coefficients 1/4,1/2,1/4 and
+   exponents 0,t,2t. E(X)=1, E(X²)=3/2, Var(X)=1/2. EVAL M(t) at 0 gives 1.
+18. **Discrete marginal formulas, changed support.** DISCRETE TABLE > FORMULA/GRID,
+   x values `{0,2}`, y values `{1,3}`, q=`X+Y²`. MARGINAL TABLES gives
+   pX(x)=5/12+x/12 on {0,2} and pY(y)=1/12+y²/12 on {1,3}, followed by
+   the tables. pX AT x, 2 shows addends 1/8 and 11/24 with sum 7/12.
 
 ## What the numeric tools mean
 
@@ -303,8 +389,9 @@ and a failed M(.001) check usually mean a large mean or spread (for example an e
 mean 20 or more): type M(t/10) instead, for example `1/(1-2X)` for 1/(1-20t), and multiply the
 scale a by 10, so the Z=aX+b screen shows the moments of the original X. Use the exact
 exponential and quadratic templates when they fit. These checks cannot prove MGF existence,
-domain or uniqueness; those explanations are in the encyclopedia. The programs do not do symbolic
-differentiation or integration.
+domain or uniqueness; those explanations are in the encyclopedia. The exponential,
+quadratic-log and finite-PMF paths show analytic derivations for those supported forms.
+The typed-MGF tool uses numerical differentiation; it is not a general symbolic algebra solver.
 
 ## State and validation
 

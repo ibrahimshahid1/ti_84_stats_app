@@ -1,8 +1,9 @@
 {
-  "built_utc": "2026-10-28T08:01:35Z",
+  "built_utc": "2026-10-28T13:59:01Z",
   "checks": {
     "test_cdf.py": 12,
     "test_cov_mgf.py": 28,
+    "test_derivations_and_repairs.py": 11,
     "test_disc_cont.py": 41,
     "test_exam_assistant.py": 10,
     "test_joint_analysis.py": 23,
@@ -16,7 +17,7 @@
     "test_transfer_general.py": 12,
     "test_workflow_upgrades.py": 8
   },
-  "total_checks": 283,
+  "total_checks": 294,
   "programs": [
     "STAM2",
     "M2CDF",
@@ -38,23 +39,23 @@
   "program_count": 16,
   "bytes_8xp": {
     "STAM2": 2055,
-    "M2CDF": 5708,
-    "M2CONT": 3724,
-    "M2COV": 2431,
-    "M2DISC": 4632,
+    "M2CDF": 6133,
+    "M2CONT": 3829,
+    "M2COV": 3574,
+    "M2DISC": 5834,
     "M2ENC": 25155,
-    "M2EXAM": 13381,
+    "M2EXAM": 14275,
     "M2FMT": 366,
     "M2GL": 3404,
     "M2HW": 8996,
-    "M2JAN": 11924,
-    "M2JNT": 12592,
-    "M2MGF": 4039,
-    "M2PLY": 2124,
+    "M2JAN": 12077,
+    "M2JNT": 12602,
+    "M2MGF": 7269,
+    "M2PLY": 2180,
     "M2RUN": 2473,
     "M2SLICE": 2009
   },
-  "total_bytes_8xp": 105013,
+  "total_bytes_8xp": 112231,
   "budget_bytes": 118000,
   "lint": "tibuild lint and tilint: 0 errors, 0 warnings",
   "physical_device_tested": false

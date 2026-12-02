@@ -4,11 +4,11 @@
 Lbl M
 Menu("EXAM GIVEN DATA","FINITE PMF/TABLE",A,"JOINT PDF",B,"ONE-VARIABLE PDF",C,"MGF GIVEN",D,"MEAN/VAR/COV DATA",E,"PROOF OR FORMULA",F,"BACK",Z)
 Lbl A
-Menu("FINITE PMF ASKED?","PROBABILITY",A1,"MARGINAL/CONDL",A2,"MEAN/VAR/FUNCTION",A3,"COV/INDEPENDENCE",A4,"CDF VALUE",A5,"BACK",M)
+Menu("FINITE PMF ASKED?","PROBABILITY",A1,"MARGINAL/CONDL",A2,"MEAN/VAR/FUNCTION",A3,"COV/INDEPENDENCE",A4,"CDF VALUE",A5,"MGF FROM PMF",A6,"BACK",M)
 Lbl B
 Menu("JOINT PDF ASKED?","NORMALIZE / PROB",B1,"GIVEN VALUE",B2,"GIVEN INTERVAL",B6,"MOMENT / COV",B3,"MARGINAL FORMULA",B4,"SUPPORT / BOUNDS",B5,"BACK",M)
 Lbl C
-Menu("ONE PDF ASKED?","INTERVAL PROB",C1,"MEAN/VAR/FUNCTION",C2,"RAW/CENTRAL MOM",C3,"CDF / SYMBOLIC",C4,"BACK",M)
+Menu("ONE PDF ASKED?","INTERVAL PROB",C1,"MEAN/VAR/FUNCTION",C2,"RAW/CENTRAL MOM",C3,"CDF / SYMBOLIC",C4,"MGF DERIVATION",C5,"BACK",M)
 Lbl D
 Menu("MGF ASKED?","MOMENTS",D1,"AFFINE TRANSFORM",D2,"DOMAIN / IDENTITY",D3,"BACK",M)
 Lbl E
@@ -98,6 +98,23 @@ Output(10,1,"ENTER=GENERAL TOOL")
 Pause
 0→Z
 prgmM2DISC
+0→Z
+Goto A
+Lbl A6
+ClrHome
+Output(1,1,"DERIVE MGF FROM FINITE PMF")
+Output(2,1,"Choose FINITE PMF MGF.")
+Output(3,1,"Enter x list and weights.")
+Output(4,1,"M(t)=Σ p_i e^(x_i t).")
+Output(5,1,"Each term is shown, then")
+Output(6,1,"M'(0), M''(0), variance.")
+Output(7,1,"Finite support gives an")
+Output(8,1,"MGF for every real t.")
+Output(9,1,"Use YOUR question's data.")
+Output(10,1,"ENTER=GENERAL TOOL")
+Pause
+0→Z
+prgmM2MGF
 0→Z
 Goto A
 Lbl B1
@@ -253,6 +270,23 @@ Pause
 prgmM2ENC
 0→Z
 Goto C
+Lbl C5
+ClrHome
+Output(1,1,"DERIVE MGF FROM A PDF")
+Output(2,1,"M(t)=∫ e^(tx) f(x) dx.")
+Output(3,1,"For f=L e^(-Lx), x>0")
+Output(4,1,"choose EXPONENTIAL RATE.")
+Output(5,1,"It derives the integral,")
+Output(6,1,"domain and derivatives.")
+Output(7,1,"OTHER PDFS NEED ALGEBRA.")
+Output(8,1,"TYPE MGF NUMERIC needs an")
+Output(9,1,"already-derived M(t).")
+Output(10,1,"ENTER=GENERAL TOOL")
+Pause
+0→Z
+prgmM2MGF
+0→Z
+Goto C
 Lbl D1
 ClrHome
 Output(1,1,"MOMENTS FROM YOUR MGF")
@@ -273,9 +307,9 @@ Goto D
 Lbl D2
 ClrHome
 Output(1,1,"AFFINE MGF TRANSFORMATION")
-Output(2,1,"First rewrite Z=aX+b.")
-Output(3,1,"Enter YOUR original MGF,")
-Output(4,1,"then scale a and shift b.")
+Output(2,1,"For Z=(X-m)/s choose")
+Output(3,1,"DIVIDE TRANSFORM; input")
+Output(4,1,"YOUR MGF, center m, div s.")
 Output(5,1,"Mz(t)=e^(bt)*Mx(a*t).")
 Output(6,1,"New domain requires a*t")
 Output(7,1,"inside original domain.")

@@ -26,7 +26,7 @@ class ExamAssistant(unittest.TestCase):
         self.assertEqual(float(r.var('Z')), 0)
         return r
 
-    def test_all_twenty_seven_guidance_routes_return(self):
+    def test_all_twenty_nine_guidance_routes_return(self):
         top = run('M2EXAM', [m('BACK')])
         self.assertEqual(top.screens[0]['menu']['items'], CATEGORIES + ['BACK'])
         count = 0
@@ -42,7 +42,7 @@ class ExamAssistant(unittest.TestCase):
                     self.assertTrue(any(sc['event'] == 'menu' and len(sc.get('stack', [])) >= 2
                                         for sc in r.screens), r.text[-2000:])
                     count += 1
-        self.assertEqual(count, 27)
+        self.assertEqual(count, 29)
 
     def test_changed_finite_model_and_event(self):
         # New support/weights/event, not a homework fixture or preset.

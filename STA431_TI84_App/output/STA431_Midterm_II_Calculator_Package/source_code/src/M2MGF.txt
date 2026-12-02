@@ -8,18 +8,21 @@ If Z=14:Goto QP
 0→Z
 Goto M
 Lbl EP
+0→J
 0→Z
 1→G
 "L/(L-X)"→Str1
 Goto AM
 Lbl QP
+0→J
 0→Z
 2→G
 "𝑒^(C*X+D*X²)"→Str1
 Goto AM
 Lbl M
-Menu("MOMENT GENERATING FN","EXPONENTIAL RATE",E,"QUADRATIC LOG MGF",Q,"TYPE MGF NUMERIC",G,"BACK",Z)
+Menu("MOMENT GENERATING FN","EXPONENTIAL RATE",E,"QUADRATIC LOG MGF",Q,"TYPE MGF NUMERIC",G,"BACK",Z,"DIVIDE TRANSFORM",DV,"FINITE PMF MGF",PM)
 Lbl E
+0→J
 1→G
 ClrHome
 Disp "X RATE L EXPONENTIAL","Mx(t)=L/(L-t), t<L"
@@ -28,6 +31,7 @@ If L≤0:Goto LE
 "L/(L-X)"→Str1
 Goto A
 Lbl Q
+0→J
 2→G
 ClrHome
 Disp "Mx(t)=e^(C*t+D*t²)","C=MEAN; D=VAR/2"
@@ -37,6 +41,7 @@ If D<0:Goto DE
 "𝑒^(C*X+D*X²)"→Str1
 Goto A
 Lbl G
+0→J
 3→G
 ClrHome
 Output(1,1,"TYPE M(X); X MEANS t")
@@ -49,10 +54,21 @@ Output(10,1,"ENTER=INPUT")
 Pause
 Input "M(X)?",Str1
 Lbl A
+If J:Goto DI
 ClrHome
 Disp "TRANSFORM Z=aX+b","USE a=1,b=0 FOR X"
 Input "SCALE a?",A
 Input "SHIFT b?",B
+Goto AM
+Lbl DI
+ClrHome
+Disp "Z=(X-center)/divisor"
+Input "CENTER?",H
+Input "DIVISOR≠0?",I
+If I=0:Goto DI
+{H,I}→ʟM2DT
+1/I→A
+⁻H/I→B
 Lbl AM
 {0,0,0,0,0,0}→ʟM2MR
 If G=1
@@ -123,6 +139,70 @@ If ʟM2MD(11)
 Output(10,1,"TRY M(X/10), SCALE 10a")
 Pause
 Lbl R
+// Analytic templates: derivation from definition, then derivatives. Numeric route stays approximate.
+If G=1
+Then
+ClrHome
+Output(1,1,"DERIVE FROM EXPONENTIAL")
+Output(2,1,"f(x)=L e^(-Lx), x>0")
+Output(3,1,"L="+toString(L))
+Output(4,1,"M(t)=∫ e^(tx)f(x) dx")
+Output(5,1,"=L∫ e^(-(L-t)x) dx")
+Output(6,1,"LIMITS 0 TO INF")
+Output(7,1,"L-t>0 REQUIRED, t<L")
+Output(8,1,"=L[-e^(-(L-t)x)/(L-t)]")
+Output(9,1,"=L/(L-t), M(0)=1")
+Pause
+ClrHome
+Output(1,1,"DIFFERENTIATE M(t)")
+Output(2,1,"M'=L/(L-t)²")
+Output(3,1,"M''=2L/(L-t)³")
+Output(4,1,"E(X)=M'(0)=1/L")
+Output(5,1,"E(X²)=M''(0)=2/L²")
+Output(6,1,"VAR=2/L²-(1/L)²=1/L²")
+Output(8,1,"DOMAIN t<"+toString(L))
+Pause
+End
+If G=2
+Then
+ClrHome
+Output(1,1,"DERIVE MGF MOMENTS")
+Output(2,1,"M(t)=e^(Ct+Dt²)")
+Output(3,1,"C="+toString(C)+" D="+toString(D))
+Output(4,1,"CHAIN RULE")
+Output(5,1,"M'=(C+2Dt)M")
+Output(6,1,"M''=[2D+(C+2Dt)²]M")
+Output(7,1,"M(0)=1")
+Output(8,1,"M'(0)=C; M''(0)=2D+C²")
+Output(9,1,"VAR=2D+C²-C²=2D")
+Pause
+End
+ClrHome
+Output(1,1,"DERIVE AFFINE MGF")
+Output(2,1,"Z=aX+b")
+Output(3,1,"MZ(t)=E[e^(t(aX+b))]")
+Output(4,1,"=e^(bt) E[e^((at)X)]")
+Output(5,1,"=e^(bt) MX(at)")
+Output(6,1,"a="+toString(A)+" b="+toString(B))
+If J
+Then
+Output(7,1,"Z=(X-"+toString(ʟM2DT(1))+")/("+toString(ʟM2DT(2))+")")
+Output(8,1,"a=1/divisor b=-center/div")
+Output(9,1,"e^(-center*t/div)MX(t/div)")
+End
+Pause
+If G=2
+Then
+ClrHome
+Output(1,1,"SUBSTITUTE AND COLLECT")
+Output(2,1,"e^(bt)e^(C(at)+D(at)²)")
+Output(3,1,"=e^((b+aC)t+(Da²)t²)")
+Output(4,1,"b+aC="+toString(B+A*C))
+Output(5,1,"Da²="+toString(D*A²))
+Output(7,1,"E(Z)=b+aC")
+Output(8,1,"VAR(Z)=a²(2D)")
+Pause
+End
 A*ʟM2MR(1)+B→ʟM2MR(4)
 A²*ʟM2MR(3)→ʟM2MR(6)
 ʟM2MR(6)+ʟM2MR(4)²→ʟM2MR(5)
@@ -219,7 +299,32 @@ Output(4,1,"F="+Str9)
 ʟM2MR(6)/2→W
 prgmM2FMT
 Output(5,1,"H="+Str9)
-Output(8,1,"DOMAIN ALL REAL t")
+" "→Str4
+If ʟM2MR(4)≠0
+Then
+ʟM2MR(4)→W
+prgmM2FMT
+Str4+"("+Str9+")t"→Str4
+End
+If ʟM2MR(6)≠0
+Then
+If ʟM2MR(4)≠0
+Str4+"+"→Str4
+ʟM2MR(6)/2→W
+prgmM2FMT
+Str4+"("+Str9+")t²"→Str4
+End
+If Str4=" "
+" 0"→Str4
+"MZ(t)=e^("+sub(Str4,2,length(Str4)-1)+")"→Str5
+For(I,1,length(Str5),26)
+Output(6+int((I-1)/26),1,sub(Str5,I,min(26,length(Str5)-I+1)))
+End
+If ʟM2MR(6)>0
+Output(3,1,"NORMAL MGF")
+If ʟM2MR(6)=0
+Output(3,1,"CONSTANT RANDOM VARIABLE")
+Output(9,1,"DOMAIN ALL REAL t")
 End
 If G=3
 Then
@@ -252,6 +357,99 @@ Output(6,1,"REQUIRES VALID MGF DOMAIN")
 Output(10,1,"ENTER=OPTIONS")
 Pause
 Goto O
+Lbl DV
+Menu("DIVIDE TRANSFORM","EXPONENTIAL RATE",D1,"QUADRATIC LOG MGF",D2,"TYPE MGF NUMERIC",D3,"BACK",M)
+Lbl D1
+1→J
+1→G
+ClrHome
+Input "RATE L>0?",L
+If L≤0:Goto D1
+"L/(L-X)"→Str1
+Goto DI
+Lbl D2
+1→J
+2→G
+ClrHome
+Input "C?",C
+Input "D≥0?",D
+If D<0:Goto D2
+"𝑒^(C*X+D*X²)"→Str1
+Goto DI
+Lbl D3
+1→J
+3→G
+ClrHome
+Disp "M(X), X MEANS t","APPROX MOMENTS ONLY"
+Input "M(X)?",Str1
+Goto DI
+Lbl PM
+ClrHome
+Disp "FINITE PMF MGF","MATCHING LISTS, ≤30 ROWS"
+Input "x VALUES LIST?",ʟM2DX
+Input "RAW WEIGHTS?",ʟM2DP
+If dim(ʟM2DX)≠dim(ʟM2DP) or dim(ʟM2DX)>30 or min(ʟM2DP)<0 or sum(ʟM2DP)≤0:Goto PB
+ʟM2DP/sum(ʟM2DP)→ʟM2DP
+ClrHome
+Output(1,1,"DERIVE FINITE PMF MGF")
+Output(2,1,"M(t)=E[e^(tX)]")
+Output(3,1,"=Σ p_i e^(x_i t)")
+Output(4,1,"M'=Σ x_i p_i e^(x_i t)")
+Output(5,1,"M''=Σ x_i²p_i e^(x_i t)")
+Output(6,1,"AT t=0 EVERY e^(x_i t)=1")
+Output(7,1,"ALL REAL t (FINITE SUM)")
+Output(8,1,"NEXT SHOWS EACH TERM")
+Pause
+For(I,1,dim(ʟM2DX))
+ClrHome
+Output(1,1,"MGF TERM "+toString(I))
+ʟM2DP(I)→W
+prgmM2FMT
+Output(2,1,"p="+Str9)
+Output(3,1,"x="+toString(ʟM2DX(I)))
+Output(4,1,"M'(0) CONTRIBUTION")
+ʟM2DP(I)*ʟM2DX(I)→W
+prgmM2FMT
+Output(5,1,Str9)
+Output(7,1,"M''(0) CONTRIBUTION")
+ʟM2DP(I)*ʟM2DX(I)²→W
+prgmM2FMT
+Output(8,1,Str9)
+Pause
+End
+ClrHome
+Output(1,1,"SUM DERIVATIVES AT 0")
+Output(2,1,"E(X)=Σ x_i p_i")
+sum(ʟM2DX*ʟM2DP)→W
+prgmM2FMT
+Output(3,1,Str9)
+Output(4,1,"E(X²)=Σ x_i²p_i")
+sum(ʟM2DX²*ʟM2DP)→W
+prgmM2FMT
+Output(5,1,Str9)
+Output(6,1,"VAR=M''(0)-M'(0)²")
+sum(ʟM2DX²*ʟM2DP)-sum(ʟM2DX*ʟM2DP)²→W
+prgmM2FMT
+Output(7,1,Str9)
+Pause
+Menu("FINITE MGF NEXT","EVAL M(t)",P1,"NEW FINITE PMF",PM,"BACK",PX)
+Lbl P1
+Input "t?",H
+ClrHome
+sum(ʟM2DP*𝑒^(H*ʟM2DX))→W
+prgmM2FMT
+Disp "M(t)=Σ p_i e^(x_i*t)",Str9
+Pause
+Goto PX
+Lbl PB
+ClrHome
+Disp "CHECK LENGTHS AND WEIGHTS","NEED NONNEGATIVE WEIGHTS","POSITIVE TOTAL, ≤30 ROWS"
+Pause
+Goto PM
+Lbl PX
+DelVar ʟM2DX
+DelVar ʟM2DP
+Goto M
 Lbl LE
 ClrHome
 Disp "RATE MUST BE POSITIVE"
@@ -283,6 +481,9 @@ Disp "OUTSIDE MGF DOMAIN","NEED A*t<L"
 Pause
 Goto O
 Lbl Z
+DelVar ʟM2DT
+DelVar ʟM2DX
+DelVar ʟM2DP
 DelVar ʟM2MR
 DelVar ʟM2MV
 DelVar ʟM2MD

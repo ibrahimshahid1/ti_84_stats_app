@@ -52,7 +52,7 @@ TRANS = standard_transformations + (implicit_multiplication_application,)
 
 
 def P(s):
-    """Parse a TI screen formula such as 3/2-3/2y², (2x)/(y²), 1/4x²y+1/8xy² into sympy."""
+    """Parse a TI screen formula such as 3/2-(3/2)y², (2x)/(y²), (1/4)x²y+(1/8)xy² into sympy."""
     s = s.replace('⁻', '-').replace('²', '**2').replace('³', '**3').replace('^', '**')
     return parse_expr(s, local_dict={'x': x, 'y': y}, transformations=TRANS)
 
@@ -132,7 +132,7 @@ class Formulas(unittest.TestCase):
         self.assertIn('FOR 0<y<2', hl)
         self.assertIn('x FROM 0 TO 1', hl)
         self.assertTrue(same(P(value(r, 'h(y) MARGINAL', 'h(y)=')), h))
-        self.assertEqual(value(r, 'h(y) MARGINAL', 'h(y)='), '1/4+1/4y')
+        self.assertEqual(value(r, 'h(y) MARGINAL', 'h(y)='), '1/4+(1/4)y')
         self.assertEqual(value(r, 'h(y) MARGINAL', 'CHECK ∫h dy='), fs(sp.integrate(h, (y, 0, 2))))
         self.assertTrue(same(P(value(r, 'g(x) MARGINAL', 'g(x)=')), g))
         self.assertEqual(value(r, 'f(x|y) CONDITIONAL', 'f(x|y)='), '(2x+y)/(1+y)')
@@ -141,7 +141,7 @@ class Formulas(unittest.TestCase):
         self.assertTrue(same(P(value(r, 'w(y|x) CONDITIONAL', 'w(y|x)=')), f / g))
 
     def test_triangle_q_x_non_homework(self):
-        # q = x on 0<y<x<1 (Mock II Q2 model): g=3x², h=3/2-3/2y², w=1/x, E(Y|X=x)=x/2
+        # q = x on 0<y<x<1 (Mock II Q2 model): g=3x², h=3/2-(3/2)y², w=1/x, E(Y|X=x)=x/2
         q = x
         c = 1 / sp.integrate(q, (y, 0, x), (x, 0, 1))
         f = c * q
@@ -153,7 +153,7 @@ class Formulas(unittest.TestCase):
         self.assertEqual(value(r, 'g(x) MARGINAL', 'g(x)='), '3x²')
         self.assertTrue(same(P(value(r, 'g(x) MARGINAL', 'g(x)=')), g))
         self.assertIn('y FROM 0 TO x', lines(r, 'g(x) MARGINAL'))
-        self.assertEqual(value(r, 'h(y) MARGINAL', 'h(y)='), '3/2-3/2y²')
+        self.assertEqual(value(r, 'h(y) MARGINAL', 'h(y)='), '3/2-(3/2)y²')
         self.assertTrue(same(P(value(r, 'h(y) MARGINAL', 'h(y)=')), h))
         self.assertIn('x FROM y TO 1', lines(r, 'h(y) MARGINAL'))
         self.assertTrue(same(P(value(r, 'w(y|x) CONDITIONAL', 'w(y|x)=')), f / g))
@@ -380,8 +380,9 @@ class IndepCdf(unittest.TestCase):
         r = joint(model('2𝑒^(⁻X-2Y)', 'QUADRANT') + [m('INDEP + CDF'), m('INDEPENDENCE TEST'), BACK],
                   max_steps=6_000_000)
         L = lines(r, 'INDEPENDENCE')
-        self.assertIn('(NUMERIC EVIDENCE)', L)
-        self.assertIn('=> INDEPENDENT', L)
+        self.assertIn('NUMERIC INCONCLUSIVE', L)
+        self.assertIn('NOT A PROOF', L)
+        self.assertNotIn('=> INDEPENDENT', L)
 
     def test_a4_f_at_a_point_through_the_event_engine(self):
         for q, b, d, s, t in [((x + y) / 8, 2, 2, 1, 1), ((2 * x + y) / 4, 1, 2, R(1, 2), 1)]:
@@ -408,7 +409,7 @@ class IndepCdf(unittest.TestCase):
             self.assertTrue(same(P(L[j + 1][1:]), F.subs(y, d)))
             j = L.index(f'x≥{b}, F=F({b},y)')
             self.assertTrue(same(P(L[j + 1][1:]), F.subs(x, b)))
-        self.assertEqual(interior, 'F=1/2x²y+1/2xy²')       # Freund Ex16
+        self.assertEqual(interior, 'F=(1/2)x²y+(1/2)xy²')       # Freund Ex16
 
     def test_f_formula_needs_a_rectangle(self):
         r = joint(model('X', 'TRI a<Y<X<b', 0, 1) + [m('INDEP + CDF'), m('F(x,y) FORMULA'), BACK])

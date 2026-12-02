@@ -108,13 +108,14 @@ augment(ʟM2NR,{(ʟM2NX(7C-4)-ʟM2NX(7C-2))/R})→ʟM2NR
 1→P
 Lbl CA
 ʟM2NR(P)→R
+If max(abs(seq(ʟM2ND(I),I,2,12)))≤1ᴇ⁻12*max(abs(ʟM2ND)):Goto CB
 augment({1},seq(R^I,I,1,11))→ʟM2NE
-1ᴇ⁻9*max(1,abs(R))^11→S
+1ᴇ⁻9*max(1,sum(abs(ʟM2NE*ʟM2ND)))→S
 {0,0,0,0,0}→ʟM2NV
 For(I,0,11)
 ʟM2NV+ʟM2NE(I+1)*seq(ʟM2NN(5I+J),J,1,5)→ʟM2NV
 End
-If abs(sum(ʟM2NE*ʟM2ND))>S*max(abs(ʟM2ND)) or max(abs(ʟM2NV))>S*max(abs(ʟM2NN)):Goto CB
+If abs(sum(ʟM2NE*ʟM2ND))>S or max(abs(ʟM2NV))>1ᴇ⁻9*max(1,sum(abs(ʟM2NN)*seq(abs(ʟM2NE(int(I/5)+1)),I,0,59))):Goto CB
 ʟM2ND→ʟM2NE
 0→ʟM2ND(12)
 For(I,11,1,⁻1)
@@ -633,6 +634,8 @@ I-1→I
 int(I/5)→R
 I-5R→S
 max(abs(seq(ʟM2NA(K+1)*ʟM2NA(I+1)-ʟM2NA(5*int(K/5)+S+1)*ʟM2NA(5R+K-5*int(K/5)+1),K,0,24)))≤1ᴇ⁻10*Q²→P
+If not(P)
+Str0+"COEFFICIENT TABLE RANK>1θCANNOT FACTOR AS g(x)h(y)θ=> DEPENDENTθ"→Str0
 If not(P):Goto IG
 seq((ʟM2JX(2)^(I+1)-ʟM2JX(1)^(I+1))/(I+1),I,0,4)→ʟM2NU
 seq((ʟM2JX(5)^(I+1)-ʟM2JX(3)^(I+1))/(I+1),I,0,4)→ʟM2NL
@@ -670,8 +673,9 @@ J→L
 End
 End
 End
-If E or Q>1ᴇ⁻7*max(1,max(ʟM2NF)²):Goto IW
-Str0+"f=g(x)h(y) ON A 3X3 GRIDθ(NUMERIC EVIDENCE)θ=> INDEPENDENTθ"→Str0
+If Q>1ᴇ⁻7*max(1,max(ʟM2NF)²):Goto IW
+If E:Goto MF
+Str0+"MATCHES ON A 3X3 GRIDθNUMERIC INCONCLUSIVEθNOT A PROOFθ"→Str0
 Goto MF
 // witness at grid point (C,L): f there vs g*h
 Lbl IW

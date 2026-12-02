@@ -140,7 +140,7 @@ def main(dest):
     ignore = shutil.ignore_patterns('__pycache__', '*.pyc', '.DS_Store', '.play')
     for folder in ['src', 'content', 'tools', 'tests']:
         shutil.copytree(ROOT / folder, source / folder, ignore=ignore)
-    for name in ['requirements.txt', 'START_HERE.md']:
+    for name in ['requirements.txt', 'START_HERE.md', 'FEATURE_GUIDE.md', 'EXAM_KEYSTROKES.md']:
         shutil.copy2(ROOT / name, source / name)
         shutil.copy2(ROOT / name, dest / name)
     report = {

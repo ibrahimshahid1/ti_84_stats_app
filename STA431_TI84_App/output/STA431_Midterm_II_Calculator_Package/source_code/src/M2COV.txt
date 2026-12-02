@@ -102,6 +102,91 @@ Then
 ʟM2CR(5)/√(ʟM2CR(2)*ʟM2CR(4))→ʟM2CR(6)
 1→ʟM2CR(7)
 End
+// Display each diagonal and cross contribution; no independence assumption.
+For(L,1,M)
+If E
+Then
+ClrHome
+Output(1,1,"MEAN DERIVATION "+sub("UV",L,1))
+Output(2,1,"E(U)=c+Σ ai E(Xi)")
+If L=2
+Output(2,1,"E(V)=d+Σ bi E(Xi)")
+C→B
+If L=2
+D→B
+Output(3,1,"OFFSET="+toString(B))
+For(I,1,N)
+ʟM2CA(I)*ʟM2MU(I)→W
+If L=2
+ʟM2CB(I)*ʟM2MU(I)→W
+prgmM2FMT
+Output(I+4,1,"X"+toString(I)+" TERM="+Str9)
+End
+Pause
+End
+ClrHome
+Output(1,1,"VARIANCE DERIVATION")
+Output(2,1,"VAR=Σ ai² VAR(Xi)")
+Output(3,1," +2Σi<j ai aj COV(Xi,Xj)")
+Output(4,1,"OFFSETS ADD ZERO VARIANCE")
+Output(6,1,"COMBINATION "+sub("UV",L,1))
+Pause
+For(I,1,N)
+ʟM2CA(I)→A
+If L=2
+ʟM2CB(I)→A
+ClrHome
+Output(1,1,"DIAGONAL TERM X"+toString(I))
+Output(2,1,"("+toString(A)+")²*("+toString(ʟM2VR(I))+")")
+A²*ʟM2VR(I)→W
+prgmM2FMT
+Output(4,1,Str9)
+Pause
+End
+For(I,1,N-1)
+For(J,I+1,N)
+ʟM2CA(I)→A
+ʟM2CA(J)→B
+If L=2
+Then
+ʟM2CB(I)→A
+ʟM2CB(J)→B
+End
+ClrHome
+Output(1,1,"CROSS TERM X"+toString(I)+",X"+toString(J))
+Output(2,1,"2*("+toString(A)+")*("+toString(B)+")")
+Output(3,1,"*COV="+toString(ʟM2CV(3*(I-1)+J)))
+2*A*B*ʟM2CV(3*(I-1)+J)→W
+prgmM2FMT
+Output(5,1,Str9)
+Pause
+End
+End
+End
+If M=2
+Then
+ClrHome
+Output(1,1,"COVARIANCE DERIVATION")
+Output(2,1,"COV(U,V)=ΣiΣj ai bj Cij")
+Output(3,1,"=Σ ai bi VAR(Xi)")
+Output(4,1,"+Σi<j(ai bj+aj bi)Cij")
+Pause
+For(I,1,N)
+For(J,I,N)
+ʟM2CA(I)*ʟM2CB(J)→A
+If I≠J
+A+ʟM2CA(J)*ʟM2CB(I)→A
+ClrHome
+Output(1,1,"COV TERM "+toString(I)+","+toString(J))
+Output(2,1,"COEFFICIENT="+toString(A))
+Output(3,1,"Cij="+toString(ʟM2CV(3*(I-1)+J)))
+A*ʟM2CV(3*(I-1)+J)→W
+prgmM2FMT
+Output(5,1,Str9)
+Pause
+End
+End
+End
 ClrHome
 Output(1,1,"COMBINATION U")
 Output(2,1,"E(U)")

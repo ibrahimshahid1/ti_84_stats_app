@@ -6,9 +6,11 @@ If Z=1 or Z=4 or Z=11 or Z=18:Goto PG
 Lbl T
 Menu("DISCRETE TABLE","UNIVARIATE PMF",U,"JOINT X,Y",J,"FORMULA/GRID",FG,"BACK",Z)
 Lbl U
+0→L
 1→K
 Goto A
 Lbl J
+0→L
 2→K
 Lbl A
 ClrHome
@@ -42,8 +44,14 @@ Disp "GRID FROM x AND y LISTS","UNIVARIATE y LIST IS {0}","MAXIMUM 30 (x,y) PAIR
 Input "x VALUES LIST?",ʟM2AX
 Input "y VALUES LIST?",ʟM2AY
 Input "q(X,Y)?",Str1
+"XY"→Str6
+8→θ
+prgmM2PLY
+If not(θ):Goto BV
 Lbl PG
 0→Z
+1→L
+Str1→Str4
 2→K
 dim(ʟM2AX)*dim(ʟM2AY)→N
 If N<1 or N>30:Goto BG
@@ -83,6 +91,7 @@ If ʟM2X(I)=ʟM2X(J) and ʟM2Y(I)=ʟM2Y(J)
 End
 End
 If H:Goto BP
+{L,1/A,K}→ʟM2DC
 ʟM2P/A→ʟM2P
 ClrHome
 Disp "NORMALIZED p=w/SUM(w)","RAW TOTAL=",A
@@ -147,19 +156,45 @@ Goto M
 Lbl C0
 Menu("MARG/CONDITIONAL","pX AT x",C1,"pY AT y",C2,"X GIVEN Y",C3,"Y GIVEN X",C4,"INDEPENDENCE",C5,"MARGINAL TABLES",C6,"BACK",M)
 Lbl C1
-Input "x VALUE?",A
-sum((ʟM2X=A)*ʟM2P)→W
-prgmM2FMT
-ClrHome
-Disp "pX(x)=",Str9
-Pause
-Goto C0
+1→θ
+Input "x VALUE?",H
+Goto CW
 Lbl C2
-Input "y VALUE?",A
-sum((ʟM2Y=A)*ʟM2P)→W
+2→θ
+Input "y VALUE?",H
+Lbl CW
+ClrHome
+Output(1,1,"DERIVE MARGINAL AT "+toString(H))
+Output(2,1,"ADD JOINT p OVER OTHER VAR")
+If θ=1
+Output(3,1,"pX(x)=Σ_y p(x,y)")
+If θ=2
+Output(3,1,"pY(y)=Σ_x p(x,y)")
+4→O
+For(J,1,N)
+If (θ=1 and ʟM2X(J)=H) or (θ=2 and ʟM2Y(J)=H)
+Then
+ʟM2P(J)→W
+prgmM2FMT
+Output(O,1,"+ ("+Str9+")")
+O+1→O
+If O=10
+Then
+Pause
+ClrHome
+Output(1,1,"MARGINAL SUM CONTINUED")
+4→O
+End
+End
+End
+Pause
+If θ=1
+sum((ʟM2X=H)*ʟM2P)→W
+If θ=2
+sum((ʟM2Y=H)*ʟM2P)→W
 prgmM2FMT
 ClrHome
-Disp "pY(y)=",Str9
+Disp "MARGINAL PMF VALUE=",Str9
 Pause
 Goto C0
 Lbl C3
@@ -225,6 +260,61 @@ Disp "CONDITION HAS p=0","CONDITIONAL UNDEFINED"
 Pause
 Goto C0
 Lbl C6
+If not(ʟM2DC(1)):Goto MT
+Str1→Str3
+Str4→Str1
+1→θ
+prgmM2PLY
+Str3→Str1
+If not(θ):Goto MT
+ʟM2QA→ʟM2DA
+ClrHome
+Output(1,1,"DERIVE MARGINAL PMFs")
+Output(2,1,"pX(x)=c Σ_y q(x,y)")
+Output(3,1,"pY(y)=c Σ_x q(x,y)")
+Output(4,1,"SUM OVER ENTERED SUPPORT")
+Output(5,1,"POLYNOMIAL COEFFICIENT SUM")
+Pause
+For(D,0,ʟM2DC(3)-1)
+5→dim(ʟM2QC)
+For(H,0,4)
+0→B
+For(O,0,4)
+If O=0 and D=0
+B+ʟM2DA(5H+1)*dim(ʟM2AY)→B
+If O=0 and D=1
+B+ʟM2DA(H+1)*dim(ʟM2AX)→B
+If O>0 and D=0
+B+ʟM2DA(5H+O+1)*sum(ʟM2AY^O)→B
+If O>0 and D=1
+B+ʟM2DA(5O+H+1)*sum(ʟM2AX^O)→B
+End
+ʟM2DC(2)*B→ʟM2QC(H+1)
+End
+sub("xy",D+1,1)→Str6
+3→θ
+prgmM2PLY
+ClrHome
+Output(1,1,"MARGINAL PMF FORMULA")
+Output(2,1,sub("pX(x)pY(y)",5D+1,5)+"=")
+3→H
+For(J,1,length(Str7),26)
+Output(H,1,sub(Str7,J,min(26,length(Str7)-J+1)))
+H+1→H
+If H=9 and J+26≤length(Str7)
+Then
+Pause
+ClrHome
+Output(1,1,"FORMULA CONTINUED")
+3→H
+End
+End
+Output(9,1,"ON ENTERED "+sub("xy",D+1,1)+" VALUES")
+Output(10,1,"ZERO ELSEWHERE")
+Pause
+End
+ʟM2DC(3)→K
+Lbl MT
 For(θ,1,K)
 ClrHome
 If θ=1
@@ -407,6 +497,11 @@ ClrHome
 Disp "REQUESTED PRODUCT MOMENT=",Str9
 Pause
 Goto R0
+Lbl BV
+ClrHome
+Disp "q MAY USE ONLY X AND Y","OMIT UNKNOWN CONSTANT c"
+Pause
+Goto FG
 Lbl BN
 ClrHome
 Disp "ROWS MUST BE INTEGER 1-30"
@@ -433,6 +528,10 @@ Disp "POWERS INTEGERS 0-10"
 Pause
 Goto R0
 Lbl Z
+DelVar ʟM2DC
+DelVar ʟM2DA
+9→θ
+prgmM2PLY
 DelVar ʟM2X
 DelVar ʟM2Y
 DelVar ʟM2P

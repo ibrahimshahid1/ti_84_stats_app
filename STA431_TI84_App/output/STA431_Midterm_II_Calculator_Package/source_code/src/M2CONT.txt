@@ -13,6 +13,10 @@ Lbl A0
 ClrHome
 Disp "ENTER f(X) OR SHAPE q(X)","OMIT UNKNOWN CONSTANT c","FIX A FOR A SLICE q(X;A)","ENTER 0 IF A IS UNUSED"
 Input "q(X)?",Str1
+"XA"→Str6
+8→θ
+prgmM2PLY
+If not(θ):Goto BV
 Input "FIXED A?",A
 Lbl A1
 Input "LOWER X?",B
@@ -283,5 +287,12 @@ ClrHome
 Disp "POWER INTEGER 0 TO 10"
 Pause
 Goto R0
+Lbl BV
+ClrHome
+Disp "q MAY USE ONLY X AND A","OMIT UNKNOWN CONSTANT c"
+Pause
+Goto A0
 Lbl Z
+9→θ
+prgmM2PLY
 Return

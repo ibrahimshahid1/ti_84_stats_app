@@ -116,9 +116,9 @@ class PolyCDF(unittest.TestCase):
         self.assertEqual(sp.expand(res['f'] - x * (3 * x + 4 * y) / 2), 0)
         self.assertEqual(sp.expand(res['FX'] - x**2 * (x + 1) / 2), 0)
         self.assertEqual(sp.expand(res['FY'] - y * (y + 1) / 2), 0)
-        self.assertIn('FX(x)=1/2x²+1/2x³', res['marg'])
-        self.assertIn('FY(y)=1/2y+1/2y²', res['marg'])
-        self.assertIn('f(x,y)=3/2x²+2xy', res['pdf'])
+        self.assertIn('FX(x)=(1/2)x²+(1/2)x³', res['marg'])
+        self.assertIn('FY(y)=(1/2)y+(1/2)y²', res['marg'])
+        self.assertIn('f(x,y)=(3/2)x²+2xy', res['pdf'])
 
     def test_hw4_q3_device_fails(self):
         Fs = x * y * (x + y) / 16
@@ -127,10 +127,10 @@ class PolyCDF(unittest.TestCase):
         self.assertEqual(res['rect'], Fr(1, 8))                                 # F(1,1)
         self.assertEqual(F_(res['FX'].subs(x, 1)), Fr(3, 8))
         self.assertEqual((res['tail'], res['min']), (Fr(3, 8), Fr(5, 8)))
-        self.assertIn('FX(x)=1/4x+1/8x²', res['marg'])                          # x(x+2)/8
+        self.assertIn('FX(x)=(1/4)x+(1/8)x²', res['marg'])                          # x(x+2)/8
         self.assertIn('F(1,2)=3/8', res['marg'])                                # FX(1)
         self.assertIn('F(2,1)=3/8', res['marg'])                                # FY(1)
-        self.assertIn('f(x,y)=1/8x+1/8y', res['pdf'])
+        self.assertIn('f(x,y)=(1/8)x+(1/8)y', res['pdf'])
 
     def test_hw4_q5(self):
         Fs = x**2 * y / 4 + x * y**2 / 8
@@ -139,9 +139,9 @@ class PolyCDF(unittest.TestCase):
         self.assertEqual(res['rect'], Fr(1, 8))                                 # F(1/2,1)
         self.assertEqual(sp.expand(res['FX'] - x * (x + 1) / 2), 0)
         self.assertEqual(sp.expand(res['FY'] - y * (y + 2) / 8), 0)
-        self.assertIn('FX(x)=1/2x+1/2x²', res['marg'])
-        self.assertIn('FY(y)=1/4y+1/8y²', res['marg'])
-        self.assertIn('f(x,y)=1/2x+1/4y', res['pdf'])
+        self.assertIn('FX(x)=(1/2)x+(1/2)x²', res['marg'])
+        self.assertIn('FY(y)=(1/4)y+(1/8)y²', res['marg'])
+        self.assertIn('f(x,y)=(1/2)x+(1/4)y', res['pdf'])
 
     def test_freund_ex16_and_clipping(self):
         # Freund Ex16 F=xy(x+y)/2: f=x+y; P(1/2<X≤1,1/2<Y≤1)=3/8; corners beyond S are clipped
@@ -277,7 +277,7 @@ class Guards(unittest.TestCase):
         self.assertIn('UPPER BELOW LOWER', r.text)
         self.assertIn('FX(x)=x', rows(r, 'MARGINAL CDFs'))
         r = cdf([m('NEW F(X,Y)'), i('X+Y'), i(0), i(1), i(0), i(1)])          # not a CDF
-        self.assertIn('CHECK F AND ITS SUPPORT', rows(r, 'CHECK F'))
+        self.assertIn('NOT A VALID CDF', r.text)
         r = cdf([m('NEW F(X,Y)'), i('X*Y'), i(0), i(200000), i(0), i(1), i(0), i(1), i(0), i(1)])
         self.assertIn('ABS(BOUND)<1ᴇ5', r.text)
         # Z=99 preload: Str1 and ʟM2FM, no prompts
